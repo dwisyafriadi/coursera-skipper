@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      width: 280px;
+      padding: 14px;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #18181b;
+      color: #f4f4f5;
+      margin: 0;
+    }
+    h3 { margin: 0 0 8px 0; font-size: 14px; display: flex; justify-content: space-between; align-items: center; }
+    .ver { font-size: 10px; color: #71717a; font-weight: 400; }
+    label { display: block; font-size: 11px; color: #a1a1aa; margin-top: 6px; }
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 6px 8px;
+      margin-top: 3px;
+      border-radius: 5px;
+      border: 1px solid #3f3f46;
+      background: #27272a;
+      color: #f4f4f5;
+      font-size: 12px;
+    }
+    button {
+      width: 100%;
+      padding: 8px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 12px;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    button:disabled { opacity: 0.6; cursor: wait; }
+    .row { display: flex; gap: 6px; }
+    .row button { flex: 1; }
+    .start { background: #2563eb; color: white; font-size: 13px; padding: 9px; }
+    .stop { background: #dc2626; color: white; font-size: 13px; padding: 9px; }
+    .save { background: #16a34a; color: white; }
+    .test { background: #3f3f46; color: #e4e4e7; }
+    .status {
+      font-size: 11px;
+      text-align: center;
+      color: #a1a1aa;
+      margin-top: 8px;
+      padding: 6px;
+      background: #27272a;
+      border-radius: 5px;
+      word-break: break-word;
+    }
+  </style>
+</head>
+<body>
+  <h3>Auto-Skip + AI Solver <span class="ver">v1.5</span></h3>
+
+  <label>Base URL (OpenAI Compatible)</label>
+  <input id="baseUrl" type="text" placeholder="https://ai.servernusa.com/v1" />
+
+  <label>API Key</label>
+  <input id="apiKey" type="password" placeholder="sk-..." />
+
+  <label>Model ID</label>
+  <input id="modelId" type="text" placeholder="nusa/claude-fable-5" />
+
+  <div class="row">
+    <button id="saveBtn" class="save">Simpan AI</button>
+    <button id="testBtn" class="test">Test Koneksi AI</button>
+  </div>
+
+  <button id="toggleBtn" class="start">Mulai Auto-Skip</button>
+
+  <div id="statusText" class="status">Status: Nonaktif</div>
+  <script src="popup.js"></script>
+</body>
+</html>

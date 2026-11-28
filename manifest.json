@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Course Auto-Skipper + AI Solver",
+  "version": "1.5",
+  "description": "Auto-skip video (16x), auto-complete reading, auto-solve quiz & in-video AI dengan live debug HUD.",
+  "permissions": ["storage", "activeTab", "cookies"],
+  "host_permissions": [
+    "*://*.coursera.org/*",
+    "https://ai.servernusa.com/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Course Auto-Skipper + AI"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.coursera.org/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
